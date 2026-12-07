@@ -1,0 +1,13 @@
+# Installed development tools (recreate with `npm install`)
+node_modules/
+
+# Generated output (recreate with `npm run build` / `npm run build-storybook`)
+siteproof/dist/
+siteproof/storybook-static/
+*.log
+
+# Operating-system and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

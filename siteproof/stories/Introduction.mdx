@@ -1,0 +1,21 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction" />
+
+# SiteProof design system
+
+SiteProof is a course prototype for reporting construction-site defects and following them up until a manager has checked the repair. This catalogue shows the building blocks of its interface.
+
+**Where the components come from.** Every story renders a function from `src/ui.js` with the app's own stylesheet `src/styles.css`. The app (`src/app.js`) uses the same functions, so what you see here is what the app shows.
+
+**Look.** Graphite "site signage" bands with a safety-yellow accent, condensed uppercase headings, and large touch targets (at least 46 px high) for use on a phone with gloves or in bright light. A dark theme follows the device setting.
+
+**Status language.** Six statuses, always shown as text plus colour: New, Assigned, In progress, Rework needed, Ready for review, Closed. *Overdue* and *Safety risk* are extra flags, not statuses.
+
+| Section | What it contains |
+|---|---|
+| Foundations | Colour tokens, status colours and type |
+| Components | Button, status and flag badges, priority and deadline tags, avatar, callout, KPI tile, photo field, empty state |
+| Patterns | Task card, issue table, activity timeline, worker requests, report facts |
+
+All people, places and photos are fictional. The photos are drawn as SVG illustrations, so the repository contains no real photographs.

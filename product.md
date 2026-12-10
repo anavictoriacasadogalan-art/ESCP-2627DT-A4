@@ -1,9 +1,9 @@
 # SiteProof Product Requirements Document
 
 > **Product stage:** MVP prototype (course project)  
-> **Version:** 1.1, 7 December 2026. Aligned with the working prototype in `siteproof/` and the prototype review of 5 December 2026 (`evidence.md`, R2)  
+> **Version:** 1.2, 10 December 2026. Aligned with the working prototype in `siteproof/` and the prototype review of 5 December 2026 (`evidence.md`, R2)  
 > **Document purpose:** Define what the product does, who it serves, and what the first usable version must deliver.  
-> **Structure:** the four UX planes: 1 Strategy · 2 Scope · 3 Structure · 4 Skeleton. The visual surface is described in `design.md`.
+> **Structure:** the planes of user experience from the course: 1 Strategy (user needs, product objectives) · 2 Scope (functional specifications, content requirements) · 3 Structure (interaction design, information architecture) · 4 Skeleton (interface, navigation and information design). The fifth plane, Surface (visual design), is described in `design.md`.
 
 ## 1. Strategy
 
@@ -26,7 +26,7 @@ Construction defects are often communicated verbally, on paper, or across discon
 - Make responsibility and deadlines explicit.
 - Reduce forgotten reports and improve accountability and traceability.
 
-These problems and benefits started as **product hypotheses**. Our real research so far (`evidence.md`, R1 and R2) supports the core idea: an architect described defect records scattered across WhatsApp, photos and Excel, and an owner and an architect who reviewed the prototype on 5 December 2026 valued the overview of *what has to be done, how urgent it is and who does it*. The same review exposed two gaps, described in §2.4 and §4.3. Time savings, cost of defects and willingness to pay have not been measured.
+These problems and benefits started as **product hypotheses**. Our real research so far (`evidence.md`, R1 and R2) supports the core idea: an architect described defect records scattered across WhatsApp, photos and Excel, and an owner and an architect who reviewed the prototype on 5 December 2026 valued the overview of *what has to be done, how urgent it is and who does it*. The same review exposed two gaps, described in §2.4 and §4.4. The story map (§2.7) places them in Release 2. Time savings, cost of defects and willingness to pay have not been measured.
 
 ### 1.3 Target users and interfaces
 
@@ -123,6 +123,43 @@ These are deliberately left out of the course prototype: they add a commercial w
 | US-08 | As a **site manager**, I want to filter and search all issues and see who is overloaded, so that I can follow up on late work. | FR-08 | Filters and search respond instantly | Site overview → KPI tiles, *Crew today*, *All issues* |
 | US-09 | As an **owner**, I want a complete history of every defect, so that I can see what was done, by whom and when. | FR-09 | History cannot be edited | Issue detail → *Activity* |
 
+### 2.6 Acceptance criteria (Given / When / Then)
+
+Each story is accepted when its scenarios hold in the prototype. *Checked by* names the automated test in `siteproof/tests/` (run `npm test`) or says that the scenario was checked by hand in the browser.
+
+| Story | Given | When | Then | Checked by |
+|---|---|---|---|---|
+| US-01 | I am signed in as a worker | I send a report with a title, building, floor and description | it gets the next number (e.g. `SP-1044`), the status *New*, and is listed first in the issue list | test *a new report starts as "New" and appears first in the list* |
+| US-01 | I don't know when the problem started or why | I tick *Not sure* and *I don't know* | the report is accepted; the cause is shown as unknown, not guessed | test *report validation: title, place and description are required; unknowns are allowed* |
+| US-01 | the title has fewer than 3 characters, or building/floor/description is missing | I press *Send to site manager* | nothing is saved, the form says what is missing and my inputs stay | same test; form behaviour checked in the browser |
+| US-01 | I tick *This is a safety risk for people on site* | the manager opens the report | it is listed first under *Needs your decision* as "Safety risk: …" and the assign form is preset to *Urgent* with today as deadline | browser (see `docs/screenshots/manager-assign.png`) |
+| US-02 | I have one overdue task and one assigned task due next week | I open my home screen | the overdue task is listed first under *Today's tasks*, marked *Overdue* in words; the other one is under *Coming up* | tests *overdue is a flag on open work, not a status* and *ui.taskCard … shows Overdue instead of the status*; order checked in the browser |
+| US-03 | my task is open and I have no open request for more time | I ask for more time with a date after the current deadline and a reason | the manager sees "*name* needs more time" under *Needs your decision*; if approved, the deadline moves to the date the manager chooses | test *asking for more time: one open request at a time, approval moves the deadline* |
+| US-03 | I already asked for more time and the manager has not answered | I ask again | the request is refused: "You already asked for more time. Wait for the manager's answer." | same test |
+| US-03 | I asked for one more person | the manager approves and picks a colleague | the colleague is added to the task, sees it in their list and can post updates | test *asking for more workers: approval adds helpers, who can then post updates* |
+| US-04 | my task is *In progress* and I am the responsible worker | I mark it as done with a note (and optionally an after-photo) | the status becomes *Ready for review* and the manager sees "Check work: …" | test *the full workflow: report, assign, start, done, send back, rework, done, close* |
+| US-04 | my task is still *Assigned*, or I am only a helper | I try to mark it as done | nothing changes | tests *status rules: no skipping steps* and *only the responsible worker can start work or mark it as done* |
+| US-05 | there are safety-risk reports, normal new reports, open requests and work to check | I open the site overview | all of them are in *Needs your decision*, safety risks first | browser (see `docs/screenshots/manager-overview.png`) |
+| US-06 | an issue is *New* | I choose a worker, priority, a deadline from today onwards and instructions | the issue becomes *Assigned* and appears in that worker's list | test *the full workflow …* |
+| US-06 | the deadline is in the past, or no worker or instructions are given | I press *Assign and send to worker* | nothing changes and the form says why | test *assignment validation: worker, future deadline and instructions are required* |
+| US-06 | a task is open | I change the worker or the deadline | the change is recorded in *Activity*; saving without a change is refused | test *changing worker or deadline is logged; changing nothing is refused* |
+| US-07 | work is *Ready for review* | I send it back without a reason | it is refused; with a reason it becomes *Rework needed* and the worker sees the reason | test *sending work back needs a reason* |
+| US-07 | work is *Ready for review* and a request is still open | I approve and close | the issue is *Closed* and the open request is withdrawn | test *closing an issue withdraws requests that are still open* |
+| US-08 | the demo data is loaded | I click the *Overdue* tile or tab, or type `B-301` in the search | only overdue open issues are listed, or only issues whose ID, title, room, building or worker matches | browser; empty result: test *ui.issueTable shows an empty state when nothing matches* |
+| US-08 | a worker has a task past its deadline | I look at *Crew today* | the worker's row shows "1 late" next to the open tasks | browser (see `docs/screenshots/manager-overview.png`) |
+| US-09 | an issue went through report, assign, start, done, send back, rework, done and close | I open it | *Activity* lists every step in order with person and time; the app offers no way to edit or delete an entry | test *the full workflow …* |
+
+### 2.7 Story map and releases
+
+The story map orders the stories along the user's activities (backbone) and slices them into releases. Release 1 is the course prototype; Release 2 comes from the validated gaps in the prototype review (`evidence.md`, R2); Release 3 holds ideas that still need evidence.
+
+| | Report a defect | Assign | Do the repair | Ask for help | Check and close | Follow up |
+|---|---|---|---|---|---|---|
+| **User tasks** | Photograph, locate, describe | Choose worker, priority, deadline | Start, update, mark as done | Ask for time or people | Approve or send back | See what needs a decision, filter, read history |
+| **Release 1: prototype (built)** | US-01 report with photo, unknowns and safety flag | US-06 assign with instructions | US-02 today's tasks · US-04 done with note and photo | US-03 time and people requests | US-07 check, rework with reason | US-05 decisions · US-08 filters and crew · US-09 activity |
+| **Release 2: validated gaps (R2)** | – | Mark the assignee as internal employee or external company (KI-2) · Quote step before an external company starts (KI-2) | Estimated hours and cost (KI-3) | – | – | Cost per defect visible to managers (KI-3) |
+| **Release 3: to validate first** | Offline reporting with sync · Managers report during walk-throughs | – | Push or e-mail notifications | – | Export for the formal handover (*Abnahme*) | Several projects · real accounts · analytics |
+
 ## 3. Structure
 
 ### 3.1 Key screens
@@ -173,6 +210,46 @@ Both experiences read and write the same project, people and issue data. The ass
 | **Request** (on an issue) | id, type (`time` / `workers`), by, time, reason, proposed date *or* number of people, status (`pending` / `approved` / `declined` / `withdrawn`), manager's reply, answered by and when |
 | **Event** (on an issue) | id, time, by, type (`reported`, `assigned`, `updated`, `started`, `note`, `request`, `request_approved`, `request_declined`, `review`, `returned`, `closed`), text, optional note |
 
+How the records relate (entity-relationship diagram; the prototype holds one project):
+
+```mermaid
+erDiagram
+    PROJECT ||--o{ ISSUE : contains
+    USER ||--o{ ISSUE : reports
+    USER |o--o{ ISSUE : "is responsible for"
+    USER }o--o{ ISSUE : "helps on"
+    ISSUE ||--o{ REQUEST : has
+    ISSUE ||--|{ EVENT : records
+    USER ||--o{ REQUEST : "asks / answers"
+    USER ||--o{ EVENT : performs
+    PROJECT {
+        string code
+        string name
+    }
+    USER {
+        string id
+        string role
+        string name
+    }
+    ISSUE {
+        string id
+        string status
+        string priority
+        date dueDate
+        boolean hazard
+    }
+    REQUEST {
+        string id
+        string type
+        string status
+    }
+    EVENT {
+        string id
+        datetime at
+        string type
+    }
+```
+
 A suspected cause is stored and shown as the reporter's opinion ("likely cause"), never as a **confirmed cause**, so the platform does not present a worker's first assessment as fact.
 
 ### 3.4 Status model
@@ -199,6 +276,55 @@ stateDiagram-v2
 | Closed | Manager checked and closed it | — |
 
 *Overdue* is calculated: an issue that is Assigned, In progress or Rework needed and whose deadline is before today. *Closed* is an internal check by the site manager, not formal legal acceptance (*Abnahme*) of construction work.
+
+### 3.5 User flow
+
+The user flow shows the screens and the decisions on the way from a defect to a closed issue. Rectangles are screens or actions, diamonds are decisions. Both roles start at the same sign-in screen.
+
+**Worker**
+
+```mermaid
+flowchart TD
+    entry(["Open SiteProof"]) --> signin["Sign in: choose Worker or Manager, then a demo person"]
+    signin --> role{"Role?"}
+    role -->|Manager| mflow["Site overview: see the manager flow"]
+    role -->|Worker| whome["Worker home"]
+    whome -->|Report an issue| form["Report form"]
+    form --> valid{"Title, place and description given?"}
+    valid -->|No, message shown, inputs kept| form
+    valid -->|Yes| sent["Report sent: new ID"]
+    sent --> whome
+    whome -->|Open a task| task["Task detail"]
+    task --> wstatus{"Status?"}
+    wstatus -->|Assigned or Rework needed| startwork["Start work or Start the rework"]
+    startwork --> task
+    wstatus -->|In progress| enough{"Enough time and people?"}
+    enough -->|No| ask["Ask for more time or more workers"]
+    ask --> task
+    enough -->|Yes| done["Mark as done: note and optional photo"]
+    done --> waiting["Ready for review: waiting for the manager"]
+    waiting --> whome
+```
+
+**Site manager**
+
+```mermaid
+flowchart TD
+    mhome["Site overview"] -->|Decision, tile or table row| issue["Issue detail"]
+    issue --> mstatus{"Status?"}
+    mstatus -->|New| assign["Assign: worker, priority, deadline, instructions"]
+    mstatus -->|Open, with a request| approve{"Approve the request?"}
+    mstatus -->|Ready for review| ok{"Work OK on site?"}
+    approve -->|Yes| granted["New deadline or helpers added"]
+    approve -->|No| declined["Declined, optional reply"]
+    ok -->|Yes| closed["Approve and close"]
+    ok -->|No| rework["Send back for rework with a reason"]
+    assign --> mhome
+    granted --> mhome
+    declined --> mhome
+    closed --> mhome
+    rework --> mhome
+```
 
 ## 4. Skeleton
 
@@ -236,7 +362,28 @@ Sign in (Worker | Manager → person)
     → Avatar → Account sheet → Switch user | Reset demo data
 ```
 
-### 4.3 Assumptions, risks and decisions to validate
+### 4.3 Wireframes
+
+Low-fidelity wireframes of the key screens: layout, hierarchy and the order of information, without colours or styling. The source is `docs/wireframes/wireframes.html` (open it in a browser to view or edit); the images below are rendered from it. How the finished screens look is shown in `design.md` §4 (Surface).
+
+**Worker experience** (phone, one column): W1 worker home, W2 report an issue, W3 task detail with the fixed action bar, W4 the *Mark as done* sheet.
+
+![Wireframes of the worker screens W1 to W4](docs/wireframes/worker-wireframes.png)
+
+**Site manager experience** (desk or tablet, two columns): M1 site overview, M2 issue detail with the *Assign the repair* panel.
+
+![Wireframes of the manager screens M1 and M2](docs/wireframes/manager-wireframes.png)
+
+| Wireframe | Interface design (controls) | Navigation design | Information design (what comes first) |
+|---|---|---|---|
+| W1 Worker home | One large *Report an issue* button, task cards | Card → task detail; button → report form | Overdue and urgent tasks first, then *Coming up* |
+| W2 Report an issue | Photo field, text fields, *Not sure* / *I don't know* tick boxes, safety-risk box | *Back*; after sending → *Report sent* | What → where → what happened → when → why → is it dangerous |
+| W3 Task detail | Fixed action bar with one primary button | Bar buttons open sheets; *My tasks* goes back | Status notices and the manager's instructions above the photo and the report |
+| W4 Mark as done | Bottom sheet with note and after-photo | ✕, Esc or tap outside closes; focus returns to the button | Only the two inputs the manager needs to check the work |
+| M1 Site overview | KPI tiles that act as filters, decision list, filter tabs, search | Decision, tile or row → issue detail | *Needs your decision* (safety risks first) before the full table |
+| M2 Issue detail | Status-dependent action panel on the right | *Dashboard* goes back | The original report on the left, the one decision to take on the right |
+
+### 4.4 Assumptions, risks and decisions to validate
 
 | Topic | Current working assumption / question |
 |---|---|

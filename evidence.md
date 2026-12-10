@@ -1,7 +1,7 @@
 # Evidence – SiteProof
 
 > **What this document contains:** the user research behind SiteProof, the key insights we drew from it, and how those insights shaped the product.
-> **Research status:** R1 and R2 are real stakeholder conversations. F1 is a planned follow-up interview and contains questions only, no answers. S1–S6 are earlier stakeholder accounts whose origin is unconfirmed (S1–S4) or which were simulated (S5–S6); they are used only as hypotheses, not as findings.
+> **Research status:** R1 and R2 are real stakeholder conversations. F1 is a planned follow-up interview and contains questions only, no answers. S1–S6 are simulated interviews (S1–S4 simulated with an AI assistant to prepare our interview guide, S5–S6 for concept exploration). The lecturer allows simulated interviews where real ones could not be held; we use them only as hypotheses, never as findings.
 
 ## 1. Research overview
 
@@ -12,10 +12,10 @@
 | **R1** | Video call (Zoom) | Not recorded; held before 28 Oct 2026 | An architect (name not recorded) | All six group members | Exploratory problem interview | Real; notes from the group's recollection, no verbatim quotes |
 | **R2** | Prototype review | 5 Dec 2026 | Johannes von Bodman (owner) and Tobias Jaklin (architect, operations manager) | Johannes Freiherr von und zu Bodman | Solution feedback on the SiteProof demo | Real; statements translated from a written German message |
 | **F1** | Planned interview | Not yet held | Martin Blessing (site supervisor) | Johannes Freiherr von und zu Bodman | Follow-up to test R2 findings on site | Planned; no answers recorded |
-| **S1–S4** | Stakeholder accounts | Not recorded | Site manager, foreman, project manager, managing director | Not recorded | Problem interviews | Origin unconfirmed; treated as hypotheses |
-| **S5–S6** | Simulated interviews | Simulated | Client representative, site supervisor | None (simulated) | Concept exploration | Simulated; hypotheses only |
+| **S1–S4** | Simulated interviews (AI assistant) | Added 28 Oct 2026 | Site manager, foreman, project manager, managing director | None (simulated) | Problem interviews to prepare the interview guide | Simulated; hypotheses only |
+| **S5–S6** | Simulated interviews | Added 10 Nov 2026 | Client representative, site supervisor | None (simulated) | Concept exploration | Simulated; hypotheses only |
 
-**Why we separate real research from hypotheses:** the workshop asks for user research, and a reviewer must be able to see which statements came from real people. Simulated or unconfirmed accounts are still useful for forming questions, so we keep them, but we never use them as proof that a problem exists.
+**Why we separate real research from hypotheses:** the workshop asks for user research, and a reviewer must be able to see which statements came from real people. Simulated interviews are still useful for forming questions, so we keep them, but we never use them as proof that a problem exists.
 
 ## 2. Key insights
 
@@ -29,6 +29,20 @@ Each insight uses the workshop format: *persona* wants *action* because *need* b
 | **KI-4** | An **owner** wants **tradespeople to be able to write freely about what they find** because **a repair can turn out much bigger than reported (in the reviewers' example, the house would have to be demolished)**, but **fixed form fields alone cannot capture that kind of escalation**. | R2 | Supported by real research |
 | **KI-5** | A **site manager** wants **to mark an item as verified only after checking it** because **"done" messages from trades are not always true**, but **checking every item in person before handover takes too much time**. | S1, S3, S5, S6 | Hypothesis |
 | **KI-6** | A **subcontractor foreman** wants **to receive precise, photo-based tasks and prove when work was finished** because **vague reports waste trips and unfair blame costs money**, but **they will not install yet another app or create another account**. | S2, S6 | Hypothesis |
+
+### Learning cards
+
+The two real conversations as learning cards (format from the course: *we believed → we observed → we learned → therefore we will*). Observations are kept apart from our interpretation, so a reader can check what the stakeholders actually said.
+
+| | **L1 – Defect records are scattered** (R1) | **L2 – Internal and external work differ; cost is missing** (R2) |
+|---|---|---|
+| **Person responsible · date** | Whole team · before 28 October 2026 | Johannes Freiherr von und zu Bodman · 5 December 2026 |
+| **We believed that** | Defects on site are communicated informally and get lost. | A manager can hand any defect directly to a worker, and the workflow is complete without cost information (the prototype was built this way). |
+| **We observed** | The architect communicates site issues mainly through WhatsApp and photos, sometimes in an Excel list, and finds it hard to keep these records precise and up to date. | Without any instructions, the owner and the architect understood the role split and the workflow and liked the overview and the comment fields. They asked whether workers are internal or external, said an external company may first have to make an offer, and missed hours and cost. |
+| **From that we learned** | The information exists, but it is spread over several channels and goes out of date. What is missing is one reliable record per defect. | The core workflow is understandable on its own. Direct assignment fits a company's own staff, not external trades. Cost is part of deciding whether and how to repair. |
+| **Therefore we will** | Keep photo, location, responsible person, deadline and history in one record with a manager overview (`product.md` FR-02 to FR-09). | Keep the overview, the role split and the free-text fields. Plan internal/external assignees, a quote step and estimated hours and cost as Release 2 (`product.md` §2.7), and test them with a site supervisor first (F1). |
+| **Data reliability** | Low to medium: one conversation, not recorded, notes written from memory afterwards. | Medium: real stakeholders in relevant roles, but one written message, recruited from the interviewer's personal network, and we did not watch them use the demo. |
+| **Action required** | Yes: confirm with site staff (F1). | Yes: F1 before building Release 2. |
 
 ## 3. Primary research
 
@@ -105,7 +119,7 @@ Positive. The demo gives an overview of what needs to be done, its priority and 
 | Finding | What we do now | What we would do next |
 |---|---|---|
 | Overview, roles and comment fields work | Keep the manager dashboard, the role split and the free-text notes unchanged | – |
-| Internal vs external assignees are not distinguished | Recorded as a validated gap in `product.md` (§4.3) | Mark each assignee as *internal employee* or *external company* and show the difference on the defect record |
+| Internal vs external assignees are not distinguished | Recorded as a validated gap in `product.md` (§2.4, §2.7 Release 2, §4.4) | Mark each assignee as *internal employee* or *external company* and show the difference on the defect record |
 | External work may need a quote first | Recorded as out of scope for this prototype in `product.md` (§2.4) | Optional "quote requested → quote accepted" step before an external company is assigned |
 | No cost information | Recorded as out of scope for this prototype in `product.md` (§2.4) | Optional estimated hours and cost fields, visible to managers only |
 
@@ -137,19 +151,19 @@ Positive. The demo gives an overview of what needs to be done, its priority and 
 
 When the interview has taken place, its date, answers and key insight replace this guide.
 
-## 4. Earlier stakeholder accounts (hypotheses)
+## 4. Simulated interviews (hypotheses)
 
-The following accounts were collected before the prototype was built. **S1–S4:** the group has not confirmed whether they come from real interviews, so they are treated as hypotheses. **S5–S6:** explicitly simulated. None of them is used as proof in this document; they informed the questions we asked in R2 and plan to ask in F1.
+The following interviews were simulated before the prototype was built. **S1–S4** were simulated with an AI assistant on 28 October 2026 to prepare our interview guide and sharpen the hypotheses in `product.md`, as stated in the first version of this file. **S5–S6** were simulated in November to explore the concept from the client's and the site supervisor's side. The lecturer allows simulated interviews where real ones could not be held. None of them is used as proof in this document; they informed the questions we asked in R2 and plan to ask in F1.
 
-### S1 – Site manager
+### S1 – Site manager *(simulated interview)*
 
 Persona: Site manager, ~45, at a general contractor with ~40 employees. Runs two residential refurbishment projects at once, coordinating 8–12 subcontractors per project.
 
-**Interview date:** Not recorded  
-**Interviewer:** Not recorded  
+**Interview date:** Simulated; added to this file on 28 October 2026.  
+**Interviewer:** None; simulated with an AI assistant.  
 **Company / project context:** General contractor managing two residential refurbishment projects.  
-**Provenance:** Unconfirmed; treated as a hypothesis, not as a finding.  
-**Verified quote:** No verbatim quote currently recorded; statements below are notes/paraphrases.
+**Provenance:** Simulated interview to prepare the interview guide; a hypothesis, not a finding.  
+**Verified quote:** None; the answers below are simulated, not real stakeholder statements.
 
 **1. How do you currently keep track of defects?**
 
@@ -187,15 +201,15 @@ If subcontractors need to install an app and create accounts. “If they don’t
 
 **Product implication:** SiteProof should make reporting as quick as sending a photo, keep the workflow easy for subcontractors to access, and separate completion submission from manager verification.
 
-### S2 – Subcontractor foreman
+### S2 – Subcontractor foreman *(simulated interview)*
 
 Persona: Foreman of a 6-person drywall and painting company, ~38, works for 4–5 general contractors at the same time.
 
-**Interview date:** Not recorded  
-**Interviewer:** Not recorded  
+**Interview date:** Simulated; added to this file on 28 October 2026.  
+**Interviewer:** None; simulated with an AI assistant.  
 **Company / project context:** Small drywall and painting company working across several general-contractor projects.  
-**Provenance:** Unconfirmed; treated as a hypothesis, not as a finding.  
-**Verified quote:** No verbatim quote currently recorded; statements below are notes/paraphrases.
+**Provenance:** Simulated interview to prepare the interview guide; a hypothesis, not a finding.  
+**Verified quote:** None; the answers below are simulated, not real stakeholder statements.
 
 **1. How do you receive defect reports today?**
 
@@ -225,15 +239,15 @@ Proof of completion with a date and photo, which protects him in disputes and he
 
 **Product implication:** SiteProof should show the exact location, original report, assignee, deadline, completion note, and completion photo in one traceable record.
 
-### S3 – Project manager / quality inspector
+### S3 – Project manager / quality inspector *(simulated interview)*
 
 Persona: Project manager at a mid-sized contractor, ~50, oversees 5–6 projects and their site managers.
 
-**Interview date:** Not recorded  
-**Interviewer:** Not recorded  
+**Interview date:** Simulated; added to this file on 28 October 2026.  
+**Interviewer:** None; simulated with an AI assistant.  
 **Company / project context:** Mid-sized contractor overseeing several construction projects and site managers.  
-**Provenance:** Unconfirmed; treated as a hypothesis, not as a finding.  
-**Verified quote:** No verbatim quote currently recorded; statements below are notes/paraphrases.
+**Provenance:** Simulated interview to prepare the interview guide; a hypothesis, not a finding.  
+**Verified quote:** None; the answers below are simulated, not real stakeholder statements.
 
 **1. How do you get an overview of defects across projects?**
 
@@ -259,15 +273,15 @@ Important, but it must be clear this is internal. Formal acceptance (Abnahme) wi
 
 **Product implication:** SiteProof should provide dashboard counts, status and deadline visibility, history, and clear wording that internal closure is not formal legal acceptance.
 
-### S4 – Managing director, small general contractor
+### S4 – Managing director, small general contractor *(simulated interview)*
 
 Persona: Owner and managing director of a residential general contractor with around 25 employees.
 
-**Interview date:** Not recorded  
-**Interviewer:** Not recorded  
+**Interview date:** Simulated; added to this file on 28 October 2026.  
+**Interviewer:** None; simulated with an AI assistant.  
 **Company / project context:** Small residential general contractor considering whether a focused defect tool would be worth piloting.  
-**Provenance:** Unconfirmed; treated as a hypothesis, not as a finding.  
-**Verified quote:** No verbatim quote currently recorded; statements below are notes/paraphrases.
+**Provenance:** Simulated interview to prepare the interview guide; a hypothesis, not a finding.  
+**Verified quote:** None; the answers below are simulated, not real stakeholder statements.
 
 **1. What are your biggest operational headaches?**
 
@@ -386,8 +400,8 @@ It would need to reduce phone calls and make handover preparation easier. If it 
 | Insight | Product decision | Where |
 |---|---|---|
 | KI-1: one overview of tasks, priority and responsibility | Manager dashboard with status counts, overdue flags, filters, and one record per defect with full history | `product.md` FR-04, FR-08, FR-09 |
-| KI-2: internal staff and external companies differ | Not built yet; recorded as the first validated gap for the next iteration | `product.md` §2.4, §4.3 |
-| KI-3: cost and quotes are missing | Kept out of the prototype scope on purpose; recorded as a validated next step | `product.md` §2.4, §4.3 |
+| KI-2: internal staff and external companies differ | Not built yet; recorded as the first validated gap for the next iteration | `product.md` §2.4, §2.7, §4.4 |
+| KI-3: cost and quotes are missing | Kept out of the prototype scope on purpose; recorded as a validated next step | `product.md` §2.4, §2.7, §4.4 |
 | KI-4: free-text comments capture escalations | Free-text description, explanation and progress notes on every defect | `product.md` FR-02, FR-07 |
 | KI-5 (hypothesis): verification separate from "done" | "Ready for review" (repair submitted) is separate from "Closed" (manager verified) | `product.md` FR-06, FR-07 |
 | KI-6 (hypothesis): precise tasks, no extra app | Browser-based demo, location and photo on every defect, completion note with date | `product.md` FR-02, FR-03, FR-07 |

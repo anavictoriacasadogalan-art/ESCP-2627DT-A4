@@ -1,0 +1,12 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{M as t,N as n,a as r,o as i,y as a}from"./blocks-cqnbRyVi.js";function o(e){let t={code:`code`,em:`em`,h1:`h1`,p:`p`,strong:`strong`,...n(),...e.components};return(0,c.jsxs)(c.Fragment,{children:[(0,c.jsx)(r,{title:`Introduction`}),`
+`,(0,c.jsx)(t.h1,{id:`siteproof-design-system`,children:`SiteProof design system`}),`
+`,(0,c.jsx)(t.p,{children:`SiteProof is a course prototype for reporting construction-site defects and following them up until a manager has checked the repair. This catalogue shows the building blocks of its interface.`}),`
+`,(0,c.jsxs)(t.p,{children:[(0,c.jsx)(t.strong,{children:`Where the components come from.`}),` Every story renders a function from `,(0,c.jsx)(t.code,{children:`src/ui.js`}),` with the app's own stylesheet `,(0,c.jsx)(t.code,{children:`src/styles.css`}),`. The app (`,(0,c.jsx)(t.code,{children:`src/app.js`}),`) uses the same functions, so what you see here is what the app shows.`]}),`
+`,(0,c.jsxs)(t.p,{children:[(0,c.jsx)(t.strong,{children:`Look.`}),` Graphite "site signage" bands with a safety-yellow accent, condensed uppercase headings, and large touch targets (at least 46 px high) for use on a phone with gloves or in bright light. A dark theme follows the device setting.`]}),`
+`,(0,c.jsxs)(t.p,{children:[(0,c.jsx)(t.strong,{children:`Status language.`}),` Six statuses, always shown as text plus colour: New, Assigned, In progress, Rework needed, Ready for review, Closed. `,(0,c.jsx)(t.em,{children:`Overdue`}),` and `,(0,c.jsx)(t.em,{children:`Safety risk`}),` are extra flags, not statuses.`]}),`
+`,(0,c.jsx)(t.p,{children:`| Section | What it contains |
+|---|---|
+| Foundations | Colour tokens, status colours and type |
+| Components | Button, status and flag badges, priority and deadline tags, avatar, callout, KPI tile, photo field, empty state |
+| Patterns | Task card, issue table, activity timeline, worker requests, report facts |`}),`
+`,(0,c.jsx)(t.p,{children:`All people, places and photos are fictional. The photos are drawn as SVG illustrations, so the repository contains no real photographs.`})]})}function s(e={}){let{wrapper:t}={...n(),...e.components};return t?(0,c.jsx)(t,{...e,children:(0,c.jsx)(o,{...e})}):o(e)}var c;function l(){return(l=e((()=>{c=a(),t(),i()})))()}l();export{s as default};

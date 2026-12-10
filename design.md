@@ -1,8 +1,8 @@
 # SiteProof Design System
 
-> **Version:** 1.1, 7 December 2026. Describes the interface as built in `siteproof/` (the demo the group selected).  
+> **Version:** 1.2, 10 December 2026. Describes the interface as built in `siteproof/` (the demo the group selected). This is the Surface plane of `product.md`: the style guide (§3), the dictionary (§3.6), the finished screens (§4) and the component library (§5).  
 > **Basis:** `product.md` (requirements and screens), `evidence.md` (research), the prototype review of 5 December 2026 (R2).  
-> **Live catalogue:** run `npm run storybook` in `siteproof/` (see `README.md`). Every story renders the same component functions the app uses (`siteproof/src/ui.js`) with the same stylesheet (`siteproof/src/styles.css`), so the catalogue and the app cannot drift apart.
+> **Live catalogue:** online at https://anavictoriacasadogalan-art.github.io/ESCP-2627DT-A4/docs/storybook/, or run `npm run storybook` in `siteproof/` (see `README.md`). Every story renders the same component functions the app uses (`siteproof/src/ui.js`) with the same stylesheet (`siteproof/src/styles.css`), so the catalogue and the app cannot drift apart.
 
 ## 1. Design purpose
 
@@ -100,6 +100,50 @@ All status pairs meet WCAG AA (4.5:1) in light and dark mode (dark mode 6.4–7.
 - **Shadow:** one soft shadow (`--shadow`) for cards; none on flat panels.
 - **Motion:** only short fades for sheets and toasts; switched off when the device asks for reduced motion.
 
+### 3.5 Icons
+
+- **One small set, drawn in the code:** 22 line icons in `siteproof/src/ui.js` on a 24 × 24 grid with a 2 px stroke and round ends. They take the text colour (`currentColor`), so they work in light and dark mode. No icon font and no icon library, because the app makes no internet requests.
+- **Never alone:** every icon sits next to a word and is hidden from screen readers (`aria-hidden`); the word carries the meaning.
+- **Each icon stands for one idea:**
+
+| Icon | Means | Where |
+|---|---|---|
+| camera | report an issue, take a photo | *Report an issue* button, photo field |
+| pin | location | cards, issue header |
+| clock | time: the deadline, or a request still waiting for an answer | deadline on cards and in the issue header, *More time asked* / *Help asked* chips on cards |
+| calendar | ask for more time | task action bar, request block |
+| users | team, ask for more workers | task action bar, decision list |
+| alert | danger or a problem with time: safety risk, overdue | safety-risk box in the report form, decision list, overdue notice |
+| inbox | new report | decision list |
+| check | done, approve and close | *Mark as done*, *Approve and close*, logo |
+| send | send something to another person | *Send to site manager*, *Assign and send to worker*, *Send for review* |
+| note | written update | *Add update* |
+| search | search the issue list | manager table |
+| back / chev | go back / open | page headers, cards |
+
+### 3.6 Dictionary
+
+The same thing always has the same name, on every screen, in the documents and in Storybook. The words were chosen for people on site, not for software users.
+
+| Word in the interface | Meaning | Not used, and why |
+|---|---|---|
+| **Issue** | One defect record, from the report to closure, with its number (`SP-1034`) | *Ticket* (office jargon). *Defect* is used in these documents but not on screen, where *issue* and *problem* are plainer |
+| **Report** | What a worker sends; it becomes an issue with the status *New* | – |
+| **Task** | An issue as seen by the worker responsible for it or helping on it | – |
+| **Dashboard** | The home screen of each role; the manager's is titled *Site overview* | – |
+| **New · Assigned · In progress · Rework needed · Ready for review · Closed** | The six statuses (`product.md` §3.4) | *Done* as a status: a worker's "done" is only *Ready for review* until the manager has checked it |
+| **Overdue** | Flag on open work past its deadline | Not a status, so the real status stays visible |
+| **Safety risk** | Flag set by the reporter: danger for people on site | *Hazard* is used only in the code |
+| **Likely cause** | The reporter's opinion about why it happened | *Cause* alone would sound confirmed |
+| **Responsible** · **Helper** | The one worker who starts and finishes the task · colleagues added on request | *Owner* (confusing next to the building owner) |
+| **Instructions** (*What to do*) | The manager's text for the worker | – |
+| **Request** (*Need more time*, *Need more workers*) | A worker's question that the manager approves or declines | – |
+| **Completion note** | What the worker writes when marking the task as done | – |
+| **Send back for rework** | The manager is not satisfied; a reason is required | *Reject* (sounds like blame) |
+| **Approve and close** | The manager's internal check | *Accept*: formal acceptance (*Abnahme*) is a legal step outside the app |
+
+**Fixed lists (taxonomies):** issue type *Workmanship, Installation, Damage, Safety, Electrical, Plumbing, Other*; priority *Low, Normal, High, Urgent*; location *Building → Floor → Room → Exact spot*.
+
 ## 4. Screens and layout
 
 | Screen | Main contents | Main actions |
@@ -112,6 +156,26 @@ All status pairs meet WCAG AA (4.5:1) in light and dark mode (dark mode 6.4–7.
 | **Site overview (manager)** | KPI tiles (New reports, In progress, Ready to check, Overdue, Open requests); *Needs your decision*; *Crew today* with open/late counts; *All issues* table with filter tabs and search | Click a tile, tab, decision or row |
 | **Issue detail (manager)** | Left: photo, *Original report*, worker's completion note, *Activity*. Right: the panel for the current status | *Assign and send to worker*; approve/decline requests; *Approve and close* / *Send back for rework*; *Change worker, deadline or instructions* |
 | **Sheets** | Small dialogs: *Mark as done*, *Add an update*, *Ask for more time*, *Ask for more workers*, *Account* (switch user, reset demo data) | Submit, close (✕, Esc or tap outside) |
+
+### The finished screens
+
+Screenshots of the prototype with the fictional demo data, in light mode. The matching low-fidelity wireframes are in `product.md` §4.3.
+
+| Worker home (phone) | Report an issue (phone) | Task detail (phone) |
+|---|---|---|
+| <img src="docs/screenshots/worker-home.png" alt="Worker home of Jonas Weber with today's tasks, an overdue task and request chips" width="250"> | <img src="docs/screenshots/worker-report.png" alt="Report form with photo field, title, type and location" width="250"> | <img src="docs/screenshots/worker-task.png" alt="Task detail with overdue notice, the manager's instructions, the photo and the action bar" width="250"> |
+
+**Site overview (manager):** KPI tiles, *Needs your decision* with safety risks first, *Crew today*.
+
+<img src="docs/screenshots/manager-overview.png" alt="Manager site overview with KPI tiles, decision list and crew list" width="820">
+
+**Issue detail, status New:** the *Assign the repair* panel, preset to *Urgent* and today because the report is a safety risk.
+
+<img src="docs/screenshots/manager-assign.png" alt="Issue detail of a safety-risk report with the assign panel" width="820">
+
+**Issue detail, status Ready for review:** *Check the work* with *Approve and close* or *Send back for rework*.
+
+<img src="docs/screenshots/manager-check.png" alt="Issue detail of work ready for review with the check panel" width="820">
 
 ### Layout rules
 

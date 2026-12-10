@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SiteProof – low-fidelity wireframes</title>
+<!--
+  Low-fidelity wireframes for the Skeleton plane of product.md (§4.3).
+  Grey boxes only: layout, hierarchy and the order of information, no colours or styling.
+  The PNG files next to this file are rendered from it. Open this file in any browser to view or edit.
+-->
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; font: 13px/1.35 Arial, Helvetica, sans-serif; color: #333; }
+  section { padding: 28px 32px 32px; width: 1400px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .sub { margin: 0 0 22px; color: #666; }
+  .row { display: flex; gap: 28px; align-items: flex-start; }
+  .screen { display: flex; flex-direction: column; gap: 8px; }
+  .label { font-weight: bold; font-size: 14px; }
+  .label span { font-weight: normal; color: #777; }
+  .phone { width: 300px; height: 620px; border: 2px solid #999; border-radius: 26px; padding: 14px 12px; position: relative; overflow: hidden; background: #fff; }
+  .desk { width: 650px; height: 470px; border: 2px solid #999; border-radius: 8px; padding: 0; position: relative; overflow: hidden; background: #fff; }
+  .top { height: 34px; background: #ddd; border-radius: 6px; display: flex; align-items: center; justify-content: space-between; padding: 0 10px; font-weight: bold; margin-bottom: 10px; }
+  .desk .top { border-radius: 0; margin: 0 0 12px; height: 38px; }
+  .dot { width: 22px; height: 22px; border-radius: 50%; background: #aaa; display: inline-block; }
+  .box { border: 1.5px solid #aaa; border-radius: 6px; padding: 8px; margin-bottom: 8px; background: #f4f4f4; }
+  .ph { background: #e2e2e2; border: 1.5px dashed #999; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #666; }
+  .line { height: 8px; background: #ccc; border-radius: 4px; margin: 5px 0; }
+  .w40 { width: 40%; } .w60 { width: 60%; } .w80 { width: 80%; }
+  .field { border: 1.5px solid #aaa; border-radius: 5px; height: 28px; margin: 3px 0 8px; background: #fff; }
+  .area { height: 48px; }
+  .f { font-size: 11.5px; color: #444; }
+  .btn { border: 2px solid #666; border-radius: 6px; padding: 7px 8px; text-align: center; font-weight: bold; background: #e8e8e8; }
+  .btn.primary { background: #666; color: #fff; }
+  .btn.small { padding: 5px 6px; font-size: 11px; font-weight: normal; }
+  .pill { display: inline-block; border: 1.5px solid #888; border-radius: 10px; padding: 0 6px; font-size: 10.5px; margin-right: 3px; background: #fff; }
+  .card { display: flex; gap: 8px; border: 1.5px solid #aaa; border-radius: 6px; padding: 7px; margin-bottom: 7px; }
+  .thumb { width: 44px; height: 44px; flex: none; }
+  .grow { flex: 1; min-width: 0; }
+  .tiles { display: flex; gap: 6px; margin-bottom: 10px; }
+  .tile { flex: 1; border: 1.5px solid #aaa; border-radius: 6px; padding: 6px; text-align: center; }
+  .tile b { display: block; font-size: 17px; }
+  .tile span { font-size: 10px; color: #555; }
+  .h { font-weight: bold; margin: 8px 0 5px; }
+  .chk { font-size: 11.5px; margin: -4px 0 8px; }
+  .chk::before { content: ""; display: inline-block; width: 10px; height: 10px; border: 1.5px solid #777; margin-right: 5px; vertical-align: -1px; }
+  .actionbar { position: absolute; left: 0; right: 0; bottom: 0; padding: 8px 10px 12px; border-top: 2px solid #999; background: #fafafa; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .actionbar .btn.primary { grid-column: 1 / -1; }
+  .dim { position: absolute; inset: 0; background: rgba(0,0,0,.28); }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; border-top: 2px solid #777; border-radius: 16px 16px 0 0; padding: 14px 12px; }
+  .cols { display: grid; grid-template-columns: 1.55fr 1fr; gap: 12px; padding: 0 14px; }
+  .tabs { display: flex; gap: 6px; margin: 4px 0 6px; }
+  .tab { border: 1.5px solid #999; border-radius: 12px; padding: 1px 8px; font-size: 10.5px; }
+  .tab.on { background: #666; color: #fff; border-color: #666; }
+  .tr { display: grid; grid-template-columns: 60px 1.6fr 0.9fr 0.9fr 0.8fr; gap: 6px; border-bottom: 1.5px solid #ccc; padding: 4px 0; font-size: 10.5px; align-items: center; }
+  .tr.head { font-weight: bold; color: #555; }
+  .tr .pill { justify-self: start; }
+  .seg { display: flex; border: 1.5px solid #888; border-radius: 5px; overflow: hidden; margin: 3px 0 8px; }
+  .seg span { flex: 1; text-align: center; font-size: 10.5px; padding: 4px 0; border-right: 1.5px solid #888; }
+  .seg span:last-child { border-right: 0; }
+  .seg span.on { background: #666; color: #fff; }
+  .note { font-size: 11.5px; color: #555; max-width: 300px; }
+  .desk + .note { max-width: 650px; }
+  .tl { border-left: 2px solid #aaa; margin-left: 6px; padding-left: 10px; }
+  .tl .line { margin: 9px 0; }
+</style>
+</head>
+<body>
+
+<section id="worker">
+  <h1>Worker experience (phone, one column)</h1>
+  <p class="sub">Low-fidelity wireframes: layout, hierarchy and order of information only. Visual styling is defined in <code>design.md</code>.</p>
+  <div class="row">
+
+    <div class="screen">
+      <div class="label">W1 · Worker home <span>(FR-01, FR-06)</span></div>
+      <div class="phone">
+        <div class="top">SiteProof <span class="dot"></span></div>
+        <div class="h" style="font-size:15px;margin-top:2px">Good morning, Jonas</div>
+        <div class="line w60"></div>
+        <div class="btn primary" style="margin:10px 0;text-align:left;padding:12px 10px">▣ Report an issue<br><span style="font-weight:normal;font-size:11px">Take a photo and tell the manager</span></div>
+        <div class="tiles"><div class="tile"><b>1</b><span>Due today</span></div><div class="tile"><b>1</b><span>Overdue</span></div><div class="tile"><b>2</b><span>Open tasks</span></div></div>
+        <div class="h">Today's tasks</div>
+        <div class="card"><div class="thumb ph">img</div><div class="grow"><b>Task title</b><div class="line w80"></div><span class="pill">In progress</span><span class="pill">Due today</span><span class="pill">More time asked</span></div></div>
+        <div class="card"><div class="thumb ph">img</div><div class="grow"><b>Task title</b><div class="line w60"></div><span class="pill">Overdue</span><span class="pill">High</span></div></div>
+        <div class="h">Coming up</div>
+        <div class="card"><div class="thumb ph">img</div><div class="grow"><b>Task title</b><div class="line w60"></div><span class="pill">Assigned</span></div></div>
+        <div class="h">Waiting for manager check · Issues I reported · Recently closed</div>
+      </div>
+      <div class="note">Overdue and urgent work first. The report button is always the first thing on the screen.</div>
+    </div>
+
+    <div class="screen">
+      <div class="label">W2 · Report an issue <span>(FR-02, FR-03, FR-11)</span></div>
+      <div class="phone">
+        <div class="top">‹ Report an issue <span></span></div>
+        <div class="ph" style="height:78px;margin-bottom:8px">+ Add a photo (recommended)</div>
+        <div class="f">What's the problem? *</div><div class="field"></div>
+        <div class="f">Type</div><div class="field"></div>
+        <div class="f">Where is it? * (building · floor · room)</div>
+        <div style="display:flex;gap:5px"><div class="field grow"></div><div class="field grow"></div><div class="field grow"></div></div>
+        <div class="f">What happened? *</div><div class="field area"></div>
+        <div class="f">When did you first notice it?</div><div class="field"></div><div class="chk">Not sure</div>
+        <div class="f">Why do you think it happened?</div><div class="field"></div><div class="chk">I don't know</div>
+        <div class="chk" style="font-weight:bold">This is a safety risk for people on site</div>
+        <div class="btn primary">Send to site manager</div>
+      </div>
+      <div class="note">Ordered as the worker thinks: what → where → what happened → when → why → is it dangerous. Unknowns can be ticked instead of guessed.</div>
+    </div>
+
+    <div class="screen">
+      <div class="label">W3 · Task detail <span>(FR-07, FR-10, FR-12)</span></div>
+      <div class="phone">
+        <div class="top">SiteProof <span class="dot"></span></div>
+        <div class="f" style="margin-bottom:4px">‹ My tasks</div>
+        <div><span class="pill">SP-1034</span><span class="pill">In progress</span><span class="pill">Overdue</span></div>
+        <b>Task title</b><div class="f">Deadline · priority</div>
+        <div class="box" style="margin-top:6px"><b class="f">Notice (overdue / sent back / waiting for check)</b><div class="line w80"></div></div>
+        <div class="box"><b class="f">What to do · from the manager</b><div class="line"></div><div class="line w60"></div></div>
+        <div class="ph" style="height:70px;margin-bottom:8px">Photo of the defect</div>
+        <div class="box"><b class="f">The report</b><div class="line w80"></div></div>
+        <div class="box"><b class="f">Team · Requests to the manager · Activity</b><div class="line w60"></div></div>
+        <div class="actionbar"><div class="btn primary">Mark as done</div><div class="btn small">Add update</div><div class="btn small">Need more time</div><div class="btn small" style="grid-column:1/-1">Need more workers</div></div>
+      </div>
+      <div class="note">Fixed action bar at the bottom where the thumb is. The main button changes with the status: Start work → Mark as done (or Start the rework).</div>
+    </div>
+
+    <div class="screen">
+      <div class="label">W4 · Mark as done (sheet) <span>(FR-07)</span></div>
+      <div class="phone">
+        <div class="top">‹ SP-1034 <span class="dot"></span></div>
+        <div class="ph" style="height:92px;margin-bottom:8px">Photo</div>
+        <div class="line w80"></div><div class="line w60"></div><div class="line w80"></div>
+        <div class="dim"></div>
+        <div class="sheet">
+          <div style="display:flex;justify-content:space-between"><b>Mark as done</b><span>✕</span></div>
+          <div class="f" style="margin-top:8px">What did you do?</div><div class="field area"></div>
+          <div class="ph" style="height:64px;margin-bottom:10px">+ Add an after photo (optional)</div>
+          <div class="btn primary">Send for review</div>
+        </div>
+      </div>
+      <div class="note">Small sheets (dialogs) keep the worker in context: mark as done, add update, ask for more time, ask for more workers.</div>
+    </div>
+
+  </div>
+</section>
+
+<section id="manager">
+  <h1>Site manager experience (desk or tablet, two columns)</h1>
+  <p class="sub">Low-fidelity wireframes. Below 1000 px the two columns stack, with the action panel after the record.</p>
+  <div class="row">
+
+    <div class="screen">
+      <div class="label">M1 · Site overview <span>(FR-04, FR-08, FR-11)</span></div>
+      <div class="desk">
+        <div class="top">SiteProof · Project name <span class="dot"></span></div>
+        <div style="padding:0 14px"><div class="tiles">
+          <div class="tile"><b>3</b><span>New reports</span></div><div class="tile"><b>4</b><span>In progress</span></div><div class="tile"><b>1</b><span>Ready to check</span></div><div class="tile"><b>1</b><span>Overdue</span></div><div class="tile"><b>2</b><span>Open requests</span></div>
+        </div></div>
+        <div class="cols">
+          <div class="box"><b class="f">Needs your decision</b>
+            <div class="card" style="margin-top:6px;padding:5px"><div class="grow"><b class="f">⚠ Safety risk: issue title</b><div class="line w60"></div></div></div>
+            <div class="card" style="padding:5px"><div class="grow"><b class="f">New: issue title</b><div class="line w60"></div></div></div>
+            <div class="card" style="padding:5px;margin-bottom:0"><div class="grow"><b class="f">Jonas needs more time</b><div class="line w40"></div></div></div>
+          </div>
+          <div class="box"><b class="f">Crew today</b>
+            <div style="margin-top:6px"><span class="dot" style="width:16px;height:16px;vertical-align:middle"></span> <span class="f">Name · 2 open · 1 late</span></div>
+            <div style="margin-top:6px"><span class="dot" style="width:16px;height:16px;vertical-align:middle"></span> <span class="f">Name · 1 open</span></div>
+            <div style="margin-top:6px"><span class="dot" style="width:16px;height:16px;vertical-align:middle"></span> <span class="f">Name · 0 open</span></div>
+          </div>
+        </div>
+        <div style="padding:0 14px">
+          <b class="f">All issues</b>
+          <div class="tabs"><span class="tab on">All open</span><span class="tab">New</span><span class="tab">In progress</span><span class="tab">To check</span><span class="tab">Overdue</span><span class="tab">Requests</span><span class="tab">Closed</span><span class="tab">All</span><span class="field" style="height:18px;width:120px;margin:0 0 0 auto"></span></div>
+          <div class="tr head"><span>ID</span><span>Issue · location</span><span>Status</span><span>Worker</span><span>Deadline</span></div>
+          <div class="tr"><span>SP-1037</span><span class="line"></span><span class="pill">New</span><span>–</span><span>–</span></div>
+          <div class="tr"><span>SP-1034</span><span class="line"></span><span class="pill">In progress</span><span>Name</span><span>Date</span></div>
+        </div>
+      </div>
+      <div class="note">The first block answers "what needs me now?" (safety risks first). KPI tiles double as filters for the table.</div>
+    </div>
+
+    <div class="screen">
+      <div class="label">M2 · Issue detail, status New <span>(FR-05, FR-09)</span></div>
+      <div class="desk">
+        <div class="top">‹ SP-1037 · Issue title <span class="dot"></span></div>
+        <div class="cols">
+          <div>
+            <div class="ph" style="height:120px;margin-bottom:8px">Photo of the defect</div>
+            <div class="box"><b class="f">Original report</b><div class="line"></div><div class="line w80"></div><div class="line w60"></div><div class="f">Likely cause (reporter's opinion)</div><div class="line w40"></div></div>
+            <div class="box"><b class="f">Activity</b><div class="tl"><div class="line w60"></div></div></div>
+          </div>
+          <div class="box" style="background:#fff">
+            <b>Assign the repair</b>
+            <div class="f" style="margin-top:6px">Who fixes it? (open tasks shown per worker)</div><div class="field"></div>
+            <div class="f">Priority</div><div class="seg"><span>Low</span><span>Normal</span><span>High</span><span class="on">Urgent</span></div>
+            <div class="f">Deadline</div><div class="field"></div>
+            <div class="f">Instructions for the worker *</div><div class="field area"></div>
+            <div class="btn primary">Assign and send to worker</div>
+          </div>
+        </div>
+      </div>
+      <div class="note">The right-hand panel changes with the status: Assign the repair (New) → Follow-up and requests (open) → Check the work: Approve and close / Send back for rework (Ready for review).</div>
+    </div>
+
+  </div>
+</section>
+
+</body>
+</html>

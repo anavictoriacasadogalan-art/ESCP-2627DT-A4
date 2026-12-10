@@ -55,6 +55,7 @@ ESCP-2627DT-A4/
 ├── product.md             Requirements (Strategy, Scope, Structure, Skeleton)
 ├── design.md              Design system
 ├── architecture.md        This document
+├── docs/                  Wireframes (HTML source + images) and screenshots used in the documents
 └── siteproof/
     ├── index.html         Loads the stylesheet and the five scripts in order
     ├── favicon.svg
@@ -76,7 +77,7 @@ ESCP-2627DT-A4/
     └── package-lock.json
 ```
 
-Generated folders (`node_modules/`, `dist/`, `storybook-static/`) are not committed (`.gitignore`).
+Generated folders (`node_modules/`, `dist/`, `storybook-static/`) are not committed (`.gitignore`). The one exception is `docs/storybook/`, a built copy of the Storybook catalogue that is committed on purpose so that it can be viewed online (see §10).
 
 ## 4. Runtime architecture
 
@@ -221,7 +222,10 @@ npm start            # app on http://localhost:5173
 npm test             # 29 automated tests (also works without npm install)
 npm run storybook    # design system on http://localhost:6006
 npm run build        # dist/siteproof.html, the app in one file
+npm run publish-storybook   # rebuild the online catalogue in docs/storybook/
 ```
+
+**Online:** the repository is published with GitHub Pages from the `main` branch: the app at https://anavictoriacasadogalan-art.github.io/ESCP-2627DT-A4/siteproof/ and the Storybook catalogue at https://anavictoriacasadogalan-art.github.io/ESCP-2627DT-A4/docs/storybook/. The file `.nojekyll` makes GitHub serve the files unchanged; without it, Storybook's `_manager-chunks` folder would be dropped. Because the app uses only relative paths and makes no requests, the same files work from disk, a local server and GitHub Pages.
 
 ## 11. Requirement traceability
 

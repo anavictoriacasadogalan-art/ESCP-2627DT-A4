@@ -2,10 +2,18 @@
 
 **Construction-site defects, from the first photo to the manager's check.**
 
+**Try it online, no installation:** [open the app](https://anavictoriacasadogalan-art.github.io/ESCP-2627DT-A4/siteproof/) · [open the Storybook design system](https://anavictoriacasadogalan-art.github.io/ESCP-2627DT-A4/docs/storybook/)
+
 SiteProof lets the people who find a problem on a construction site report it in under a minute, lets the site manager decide who fixes it and by when, and keeps every step (assignment, progress, requests for help, the repair and the manager's check) in one traceable record.
 
 > **Course prototype.** ESCP Bachelor in Management, Digital Product Design 2026–27, group A4.
 > All people, places, issues and photos are fictional. There is no real sign-in. The app uses no external APIs and makes no internet requests; everything runs and is stored in your browser.
+
+| Worker: today's tasks | Worker: task detail | Manager: site overview |
+|---|---|---|
+| <img src="docs/screenshots/worker-home.png" alt="Worker home with today's tasks" width="200"> | <img src="docs/screenshots/worker-task.png" alt="Task detail with instructions and action bar" width="200"> | <img src="docs/screenshots/manager-overview.png" alt="Manager site overview with decisions and crew" width="420"> |
+
+More screens: [`design.md`](design.md) §4 · wireframes: [`product.md`](product.md) §4.3
 
 ## Team
 
@@ -15,16 +23,33 @@ Ana Victoria Casado Galán · Melanie El Hadari · Johannes Freiherr von und zu 
 
 | Deliverable | File | Contents |
 |---|---|---|
-| Key insights from user research | [`evidence.md`](evidence.md) | Research overview, key insights, the 5 December 2026 prototype review, planned follow-up, earlier accounts marked as hypotheses |
-| Product requirements (PRD) | [`product.md`](product.md) | 1 Strategy · 2 Scope · 3 Structure · 4 Skeleton |
-| Design system incl. Storybook | [`design.md`](design.md) and [`siteproof/stories/`](siteproof/stories) | Visual language, tokens, status language, screens, components; runnable Storybook catalogue |
+| Key insights from user research | [`evidence.md`](evidence.md) | Research overview, key insights and learning cards, two real stakeholder conversations (including the prototype review of 5 December 2026), six simulated interviews marked as hypotheses, planned follow-up |
+| Product requirements (PRD) | [`product.md`](product.md) | 1 Strategy · 2 Scope (requirements, user stories, Given/When/Then acceptance criteria, story map) · 3 Structure (screens, information architecture, data model, status model, user flow) · 4 Skeleton (acceptance test, navigation, wireframes) |
+| Design system incl. Storybook | [`design.md`](design.md) and [`siteproof/stories/`](siteproof/stories) | Visual language, tokens, status colours, icons, dictionary, screenshots of the finished screens, components; runnable Storybook catalogue |
 | Technology stack | [`architecture.md`](architecture.md) | Stack and the reasons for it, structure, data model, workflow rules, storage, testing |
 | Functional prototype | [`siteproof/`](siteproof) | The web app, tests and Storybook |
 | Instructions | this README | How to run, test and demonstrate everything |
 
+**Checked against the course brief** (workshop of 28 October 2026 and the Blackboard announcements):
+
+| Requirement | Where it is met |
+|---|---|
+| Key insights from user research in `evidence.md` | [`evidence.md`](evidence.md) §2 (key insights and learning cards), §3 (interviews) |
+| PRD `product.md` covering 1 Strategy, 2 Scope, 3 Structure, 4 Skeleton | [`product.md`](product.md) §1–§4 |
+| Design system including Storybook in `design.md` | [`design.md`](design.md), Storybook in [`siteproof/`](siteproof) (section 3 below) and [online](https://anavictoriacasadogalan-art.github.io/ESCP-2627DT-A4/docs/storybook/) |
+| Technology stack in `architecture.md` | [`architecture.md`](architecture.md) |
+| Functional, web-based prototype built with agentic coding | [`siteproof/`](siteproof), [online](https://anavictoriacasadogalan-art.github.io/ESCP-2627DT-A4/siteproof/); how it was built: section 8 below |
+| No APIs, no real data | No network requests, fictional demo data only ([`architecture.md`](architecture.md), section 6 below) |
+| README with all instructions | This file |
+| Submission through commits to the group repository `ESCP-2627DT-A4` | This repository |
+
 ## 1. Run the app
 
-### Option A: no installation (quickest)
+### Online (quickest)
+
+Open **https://anavictoriacasadogalan-art.github.io/ESCP-2627DT-A4/siteproof/** in any current browser. The app is published from this repository with GitHub Pages; it is the same code as in `siteproof/`.
+
+### Option A: no installation, offline
 
 Open [`siteproof/index.html`](siteproof/index.html) in a current version of Chrome, Edge, Firefox or Safari (double-click the file after downloading or cloning the repository). Nothing else is needed: the app is plain HTML, CSS and JavaScript.
 
@@ -67,6 +92,8 @@ npm run storybook
 ```
 
 This opens the component catalogue at http://localhost:6006. `npm run build-storybook` creates a static version in `siteproof/storybook-static/`. The stories render the same component functions the app uses (`siteproof/src/ui.js`), so the catalogue always matches the app.
+
+**Online, without installing anything:** https://anavictoriacasadogalan-art.github.io/ESCP-2627DT-A4/docs/storybook/ (the built catalogue in [`docs/storybook/`](docs/storybook), published with GitHub Pages; `npm run publish-storybook` rebuilds it).
 
 ## 4. Demonstrate the workflow (about 5 minutes)
 
@@ -116,6 +143,10 @@ Statuses: **New → Assigned → In progress → Ready for review → Closed**, 
 ├── product.md           Product requirements (Strategy, Scope, Structure, Skeleton)
 ├── design.md            Design system
 ├── architecture.md      Technology stack and how the app is built
+├── docs/
+│   ├── wireframes/      Low-fidelity wireframes (HTML source and rendered images)
+│   ├── screenshots/     Screenshots of the prototype used in the documents
+│   └── storybook/       Built Storybook catalogue, published online
 └── siteproof/           The prototype
     ├── index.html       Entry page (open this)
     ├── favicon.svg

@@ -1,0 +1,20 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{i as t,n,s as r,t as i}from"./sp-By_Qtw2i.js";var a,o,s,c,l,u,d,f,p,m;function h(){return(h=e((()=>{t(),a={title:`Components/Status badge`,render:({status:e})=>r.statusBadge(e),argTypes:{status:{control:`select`,options:Object.keys(i.STATUS),description:`Workflow status (store key). The label comes from store.STATUS.`}},args:{status:`reported`}},o={args:{status:`reported`}},s={args:{status:`assigned`}},c={name:`In progress`,args:{status:`in_progress`}},l={name:`Rework needed`,args:{status:`rework`}},u={name:`Ready for review`,args:{status:`review`}},d={args:{status:`closed`}},f={name:`All statuses and flags`,render:()=>`<div class="badges">${Object.keys(i.STATUS).map(r.statusBadge).join(``)}${r.overdueBadge()}${r.hazardBadge()}</div>
+    <p class="muted" style="margin-top:12px;font-size:.9rem">Overdue and Safety risk are flags shown next to (or, on cards, instead of) the status. They are not statuses.</p>`},p={name:`Priority and deadline tags`,render:()=>{let e=e=>({status:`assigned`,dueDate:i.addDays(n,e)});return`<div style="display:flex;flex-direction:column;gap:10px">
+      <div class="badges">${[`low`,`normal`,`high`,`urgent`].map(r.prioTag).join(``)}</div>
+      <div class="badges">${r.dueTag(e(5),n)}${r.dueTag(e(1),n)}${r.dueTag(e(0),n)}${r.dueTag(e(-2),n)}</div>
+      <div class="badges">${r.dueTag({status:`review`,dueDate:i.addDays(n,-1)},n)}<span class="faint" style="font-size:.85rem">Work waiting for review is not counted as overdue.</span></div>
+    </div>`}},m=[`New`,`Assigned`,`InProgress`,`ReworkNeeded`,`ReadyForReview`,`Closed`,`AllStatusesAndFlags`,`PriorityAndDeadline`],o.parameters={...o.parameters,docs:{...o.parameters?.docs,source:{originalSource:`{ args: { status: 'reported' } }`,...o.parameters?.docs?.source}}},s.parameters={...s.parameters,docs:{...s.parameters?.docs,source:{originalSource:`{ args: { status: 'assigned' } }`,...s.parameters?.docs?.source}}},c.parameters={...c.parameters,docs:{...c.parameters?.docs,source:{originalSource:`{ name: 'In progress', args: { status: 'in_progress' } }`,...c.parameters?.docs?.source}}},l.parameters={...l.parameters,docs:{...l.parameters?.docs,source:{originalSource:`{ name: 'Rework needed', args: { status: 'rework' } }`,...l.parameters?.docs?.source}}},u.parameters={...u.parameters,docs:{...u.parameters?.docs,source:{originalSource:`{ name: 'Ready for review', args: { status: 'review' } }`,...u.parameters?.docs?.source}}},d.parameters={...d.parameters,docs:{...d.parameters?.docs,source:{originalSource:`{ args: { status: 'closed' } }`,...d.parameters?.docs?.source}}},f.parameters={...f.parameters,docs:{...f.parameters?.docs,source:{originalSource:`{
+  name: 'All statuses and flags',
+  render: () => \`<div class="badges">\${Object.keys(H.STATUS).map(ui.statusBadge).join('')}\${ui.overdueBadge()}\${ui.hazardBadge()}</div>
+    <p class="muted" style="margin-top:12px;font-size:.9rem">Overdue and Safety risk are flags shown next to (or, on cards, instead of) the status. They are not statuses.</p>\`
+}`,...f.parameters?.docs?.source}}},p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{
+  name: 'Priority and deadline tags',
+  render: () => {
+    const open = (d) => ({ status: 'assigned', dueDate: H.addDays(TODAY, d) });
+    return \`<div style="display:flex;flex-direction:column;gap:10px">
+      <div class="badges">\${['low', 'normal', 'high', 'urgent'].map(ui.prioTag).join('')}</div>
+      <div class="badges">\${ui.dueTag(open(5), TODAY)}\${ui.dueTag(open(1), TODAY)}\${ui.dueTag(open(0), TODAY)}\${ui.dueTag(open(-2), TODAY)}</div>
+      <div class="badges">\${ui.dueTag({ status: 'review', dueDate: H.addDays(TODAY, -1) }, TODAY)}<span class="faint" style="font-size:.85rem">Work waiting for review is not counted as overdue.</span></div>
+    </div>\`;
+  }
+}`,...p.parameters?.docs?.source}}}})))()}h();export{f as AllStatusesAndFlags,s as Assigned,d as Closed,c as InProgress,o as New,p as PriorityAndDeadline,u as ReadyForReview,l as ReworkNeeded,m as __namedExportsOrder,a as default};

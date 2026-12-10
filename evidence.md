@@ -1,25 +1,169 @@
 # Evidence – SiteProof
 
-> **Research status:** S1–S4 are unverified research accounts. Confirm before submission whether they are real interviews or simulated research accounts. S5–S6 are simulated interviews and are included only as hypotheses for further validation. Do not present simulated accounts as completed user research.
+> **What this document contains:** the user research behind SiteProof, the key insights we drew from it, and how those insights shaped the product.
+> **Research status:** R1 and R2 are real stakeholder conversations. F1 is a planned follow-up interview and contains questions only, no answers. S1–S6 are simulated interviews (S1–S4 simulated with an AI assistant to prepare our interview guide, S5–S6 for concept exploration). The lecturer allows simulated interviews where real ones could not be held; we use them only as hypotheses, never as findings.
 
-## Stakeholders covered
+## 1. Research overview
 
-| # | Role | Relation to SiteProof | Hypotheses tested |
+**Research team (ESCP Bachelor in Management, Digital Product Design 2026–27, group A4):** Ana Victoria Casado Galán, Melanie El Hadari, Johannes Freiherr von und zu Bodman, Gina Girod, Isabella Marra, Ombeline Solé.
+
+| ID | Source | Date | Stakeholder(s) | Interviewer(s) | Type | Evidence strength |
+|---|---|---|---|---|---|---|
+| **R1** | Video call (Zoom) | Not recorded; held before 28 Oct 2026 | An architect (name not recorded) | All six group members | Exploratory problem interview | Real; notes from the group's recollection, no verbatim quotes |
+| **R2** | Prototype review | 5 Dec 2026 | Johannes von Bodman (owner) and Tobias Jaklin (architect, operations manager) | Johannes Freiherr von und zu Bodman | Solution feedback on the SiteProof demo | Real; statements translated from a written German message |
+| **F1** | Planned interview | Not yet held | Martin Blessing (site supervisor) | Johannes Freiherr von und zu Bodman | Follow-up to test R2 findings on site | Planned; no answers recorded |
+| **S1–S4** | Simulated interviews (AI assistant) | Added 28 Oct 2026 | Site manager, foreman, project manager, managing director | None (simulated) | Problem interviews to prepare the interview guide | Simulated; hypotheses only |
+| **S5–S6** | Simulated interviews | Added 10 Nov 2026 | Client representative, site supervisor | None (simulated) | Concept exploration | Simulated; hypotheses only |
+
+**Why we separate real research from hypotheses:** the workshop asks for user research, and a reviewer must be able to see which statements came from real people. Simulated interviews are still useful for forming questions, so we keep them, but we never use them as proof that a problem exists.
+
+## 2. Key insights
+
+Each insight uses the workshop format: *persona* wants *action* because *need* but *friction*.
+
+| # | Key insight | Based on | Strength |
 |---|---|---|---|
-| S1 | Site manager | Primary user | Tracking difficulty, real costs, simplicity |
-| S2 | Subcontractor foreman (trade lead) | Secondary user | Willingness to participate |
-| S3 | Project manager / quality inspector | Secondary stakeholder | Real costs, verification value |
-| S4 | Managing director, small general contractor | Potential buyer | Underserved market, willingness to pay |
+| **KI-1** | An **owner or site manager** wants **one overview of what has to be done, how urgent it is and who is doing it** because **defects otherwise get lost across phone photos, chat messages and spreadsheets**, but **keeping such lists precise and up to date by hand is hard**. | R1, R2 | Supported by real research |
+| **KI-2** | An **owner** wants **to hand a defect to whoever should fix it** because **work needs a clear responsible party**, but **an external trade company cannot be directed like an employee: it may first have to submit a quote before it starts**. | R2 | Supported by real research |
+| **KI-3** | An **owner or operations manager** wants **to know what a repair will cost (hours and price) before approving it** because **cost decides whether and how a defect is fixed**, but **SiteProof does not yet record estimates or quotes**. | R2 | Supported by real research |
+| **KI-4** | An **owner** wants **tradespeople to be able to write freely about what they find** because **a repair can turn out much bigger than reported (in the reviewers' example, the house would have to be demolished)**, but **fixed form fields alone cannot capture that kind of escalation**. | R2 | Supported by real research |
+| **KI-5** | A **site manager** wants **to mark an item as verified only after checking it** because **"done" messages from trades are not always true**, but **checking every item in person before handover takes too much time**. | S1, S3, S5, S6 | Hypothesis |
+| **KI-6** | A **subcontractor foreman** wants **to receive precise, photo-based tasks and prove when work was finished** because **vague reports waste trips and unfair blame costs money**, but **they will not install yet another app or create another account**. | S2, S6 | Hypothesis |
 
-## S1 – Site manager
+### Learning cards
+
+The two real conversations as learning cards (format from the course: *we believed → we observed → we learned → therefore we will*). Observations are kept apart from our interpretation, so a reader can check what the stakeholders actually said.
+
+| | **L1 – Defect records are scattered** (R1) | **L2 – Internal and external work differ; cost is missing** (R2) |
+|---|---|---|
+| **Person responsible · date** | Whole team · before 28 October 2026 | Johannes Freiherr von und zu Bodman · 5 December 2026 |
+| **We believed that** | Defects on site are communicated informally and get lost. | A manager can hand any defect directly to a worker, and the workflow is complete without cost information (the prototype was built this way). |
+| **We observed** | The architect communicates site issues mainly through WhatsApp and photos, sometimes in an Excel list, and finds it hard to keep these records precise and up to date. | Without any instructions, the owner and the architect understood the role split and the workflow and liked the overview and the comment fields. They asked whether workers are internal or external, said an external company may first have to make an offer, and missed hours and cost. |
+| **From that we learned** | The information exists, but it is spread over several channels and goes out of date. What is missing is one reliable record per defect. | The core workflow is understandable on its own. Direct assignment fits a company's own staff, not external trades. Cost is part of deciding whether and how to repair. |
+| **Therefore we will** | Keep photo, location, responsible person, deadline and history in one record with a manager overview (`product.md` FR-02 to FR-09). | Keep the overview, the role split and the free-text fields. Plan internal/external assignees, a quote step and estimated hours and cost as Release 2 (`product.md` §2.7), and test them with a site supervisor first (F1). |
+| **Data reliability** | Low to medium: one conversation, not recorded, notes written from memory afterwards. | Medium: real stakeholders in relevant roles, but one written message, recruited from the interviewer's personal network, and we did not watch them use the demo. |
+| **Action required** | Yes: confirm with site staff (F1). | Yes: F1 before building Release 2. |
+
+## 3. Primary research
+
+### R1 – Architect (exploratory video call)
+
+| | |
+|---|---|
+| **Date** | Not recorded; the call took place before 28 October 2026 |
+| **Interviewers** | Ana Victoria Casado Galán, Melanie El Hadari, Johannes Freiherr von und zu Bodman, Gina Girod, Isabella Marra, Ombeline Solé (all attended) |
+| **Stakeholder** | An architect; name and company not recorded |
+| **Method** | Unstructured conversation via Zoom; not recorded |
+| **Provenance** | Real conversation. The notes below are the group's shared recollection, written down afterwards. They are paraphrases, not verbatim quotes. |
+
+**Findings**
+
+- The architect mainly communicates site issues through **WhatsApp and photos**, and sometimes keeps an **Excel** list.
+- Keeping these records **precise and up to date** is difficult; information is spread across several channels.
+
+**Key insight:** Defect information already exists (photos, messages), but it is scattered and goes out of date, so nobody has one reliable record (KI-1).
+
+**Product implication:** SiteProof keeps the photo, description, responsibility, deadline and history of a defect in one record instead of a chat thread.
+
+### R2 – Prototype review with Gut Bodman (5 December 2026)
+
+| | |
+|---|---|
+| **Date** | 5 December 2026 |
+| **Interviewer** | Johannes Freiherr von und zu Bodman |
+| **Participants** | **Johannes von Bodman**: CEO and owner of Gut Bodman GmbH & Co. KG and Conzil Estate GmbH. **Tobias Jaklin**: architect and operations manager, Gut Bodman Häuser. |
+| **Company / context** | Owner side: Gut Bodman GmbH & Co. KG and Conzil Estate GmbH, owned and run by Johannes von Bodman. Tobias Jaklin runs operations for Gut Bodman Häuser. |
+| **Recruitment** | Personal network of the interviewer |
+| **Method** | Unmoderated prototype review. The interviewer sent the link to the SiteProof demo without further instructions. Johannes von Bodman and Tobias Jaklin went through the demo together and replied with one written message, written by Johannes von Bodman while Tobias Jaklin was present; at the end, Tobias Jaklin confirmed its content. |
+| **Language** | German. The quotes below are the team's English translations. The original message is kept by the interviewer. |
+| **Provenance** | Real stakeholder feedback |
+
+**1. Did the concept come across?**
+
+Yes. Both reviewers said they understood how SiteProof works and liked it. They noticed that the manager and the worker see different screens, and that the manager assigns workers and checks their work.
+
+> "I think we have understood it, and we like it. There is the manager position (the screen is a bit different from the worker position), and the manager deploys the workers and checks the work. We understood all of that." (Johannes von Bodman)
+
+**2. What did they think of the comment fields?**
+
+They found them useful. Tobias Jaklin pointed out that a tradesperson can use them to report a finding that goes far beyond the original defect.
+
+> "We also like the comment fields: if the tradesperson finds, as Tobias put it, that the house has to be torn down, he can write it in there." (Johannes von Bodman, reporting Tobias Jaklin)
+
+**3. Who are the workers: internal or external?**
+
+This was their main question. In their experience, an external company cannot be given orders the way an employee can.
+
+> "One question we have: are the workers internal or external? You obviously can't deploy an external painting company the way you deploy your own employees, whom you tell directly what to do and with what priority. An external company might first have to make an offer." (Johannes von Bodman)
+
+**4. What is missing?**
+
+Cost. Quotes, estimated hours and the price of a repair are not covered.
+
+> "The whole quotation process (cost estimate, how many hours, what it costs) would probably also still be missing." (Johannes von Bodman)
+
+**5. Overall impression**
+
+Positive. The demo gives an overview of what needs to be done, its priority and who is responsible, and it lets people report defects.
+
+> "But otherwise the first impression is good: you get a nice overview of what needs to be done, what priority something has and who is doing it, and you can report defects." (Johannes von Bodman)
+
+> "To sum up once more: the topic of costs isn't covered yet, and internal versus external partners, such as trade companies, are perhaps not differentiated well enough yet." (Johannes von Bodman)
+
+> "Is all of that right, Tobias?" "Yes, yes. Otherwise it looks very systematic and differentiated, and it makes a good impression." (Johannes von Bodman and Tobias Jaklin)
+
+**Key insights:** KI-1 (overview of tasks, priority and responsibility confirmed as valuable), KI-2 (internal staff and external companies need different handling), KI-3 (cost estimates and quotes are missing), KI-4 (free-text comments capture escalations).
+
+**Product implications**
+
+| Finding | What we do now | What we would do next |
+|---|---|---|
+| Overview, roles and comment fields work | Keep the manager dashboard, the role split and the free-text notes unchanged | – |
+| Internal vs external assignees are not distinguished | Recorded as a validated gap in `product.md` (§2.4, §2.7 Release 2, §4.4) | Mark each assignee as *internal employee* or *external company* and show the difference on the defect record |
+| External work may need a quote first | Recorded as out of scope for this prototype in `product.md` (§2.4) | Optional "quote requested → quote accepted" step before an external company is assigned |
+| No cost information | Recorded as out of scope for this prototype in `product.md` (§2.4) | Optional estimated hours and cost fields, visible to managers only |
+
+### F1 – Martin Blessing, site supervisor (planned follow-up)
+
+| | |
+|---|---|
+| **Status** | Not yet conducted. **No statements from Martin Blessing are recorded in this document.** |
+| **Stakeholder** | Martin Blessing, site supervisor (Baustellenaufsicht), Gut Bodman Häuser |
+| **Interviewer** | Johannes Freiherr von und zu Bodman |
+| **Purpose** | Test the R2 findings from the perspective of the person who checks work on site every day |
+
+**Hypotheses to test (derived from R2):**
+
+1. Defects fixed by internal staff and defects handed to external companies follow different processes.
+2. For external companies, a quote has to be accepted before work is assigned.
+3. Estimated hours and cost are needed when a defect is assigned, not only after the repair.
+4. Free-text comments are enough to report when a repair turns out to be bigger than expected.
+
+**Interview guide**
+
+1. Walk me through the last defect you found on site. How did you report it, and to whom?
+2. Which repairs go to your own staff, and which go to external companies? How does the process differ?
+3. When does an external company have to send a quote before starting? Who approves it?
+4. Would you enter estimated hours or cost when reporting or assigning a defect? Who should see it?
+5. After trying the demo: which steps would you actually use on site, and which would you skip?
+6. How do you check today that a repair has really been done?
+7. What would stop your team from using SiteProof?
+
+When the interview has taken place, its date, answers and key insight replace this guide.
+
+## 4. Simulated interviews (hypotheses)
+
+The following interviews were simulated before the prototype was built. **S1–S4** were simulated with an AI assistant on 28 October 2026 to prepare our interview guide and sharpen the hypotheses in `product.md`, as stated in the first version of this file. **S5–S6** were simulated in November to explore the concept from the client's and the site supervisor's side. The lecturer allows simulated interviews where real ones could not be held. None of them is used as proof in this document; they informed the questions we asked in R2 and plan to ask in F1.
+
+### S1 – Site manager *(simulated interview)*
 
 Persona: Site manager, ~45, at a general contractor with ~40 employees. Runs two residential refurbishment projects at once, coordinating 8–12 subcontractors per project.
 
-**Interview date:** [To confirm]  
-**Interviewer:** [To confirm]  
+**Interview date:** Simulated; added to this file on 28 October 2026.  
+**Interviewer:** None; simulated with an AI assistant.  
 **Company / project context:** General contractor managing two residential refurbishment projects.  
-**Provenance:** [Confirm whether this is a real interview or a simulated research account.]  
-**Verified quote:** No verbatim quote currently recorded; statements below are notes/paraphrases.
+**Provenance:** Simulated interview to prepare the interview guide; a hypothesis, not a finding.  
+**Verified quote:** None; the answers below are simulated, not real stakeholder statements.
 
 **1. How do you currently keep track of defects?**
 
@@ -57,15 +201,15 @@ If subcontractors need to install an app and create accounts. “If they don’t
 
 **Product implication:** SiteProof should make reporting as quick as sending a photo, keep the workflow easy for subcontractors to access, and separate completion submission from manager verification.
 
-## S2 – Subcontractor foreman
+### S2 – Subcontractor foreman *(simulated interview)*
 
 Persona: Foreman of a 6-person drywall and painting company, ~38, works for 4–5 general contractors at the same time.
 
-**Interview date:** [To confirm]  
-**Interviewer:** [To confirm]  
+**Interview date:** Simulated; added to this file on 28 October 2026.  
+**Interviewer:** None; simulated with an AI assistant.  
 **Company / project context:** Small drywall and painting company working across several general-contractor projects.  
-**Provenance:** [Confirm whether this is a real interview or a simulated research account.]  
-**Verified quote:** No verbatim quote currently recorded; statements below are notes/paraphrases.
+**Provenance:** Simulated interview to prepare the interview guide; a hypothesis, not a finding.  
+**Verified quote:** None; the answers below are simulated, not real stakeholder statements.
 
 **1. How do you receive defect reports today?**
 
@@ -95,15 +239,15 @@ Proof of completion with a date and photo, which protects him in disputes and he
 
 **Product implication:** SiteProof should show the exact location, original report, assignee, deadline, completion note, and completion photo in one traceable record.
 
-## S3 – Project manager / quality inspector
+### S3 – Project manager / quality inspector *(simulated interview)*
 
 Persona: Project manager at a mid-sized contractor, ~50, oversees 5–6 projects and their site managers.
 
-**Interview date:** [To confirm]  
-**Interviewer:** [To confirm]  
+**Interview date:** Simulated; added to this file on 28 October 2026.  
+**Interviewer:** None; simulated with an AI assistant.  
 **Company / project context:** Mid-sized contractor overseeing several construction projects and site managers.  
-**Provenance:** [Confirm whether this is a real interview or a simulated research account.]  
-**Verified quote:** No verbatim quote currently recorded; statements below are notes/paraphrases.
+**Provenance:** Simulated interview to prepare the interview guide; a hypothesis, not a finding.  
+**Verified quote:** None; the answers below are simulated, not real stakeholder statements.
 
 **1. How do you get an overview of defects across projects?**
 
@@ -129,15 +273,15 @@ Important, but it must be clear this is internal. Formal acceptance (Abnahme) wi
 
 **Product implication:** SiteProof should provide dashboard counts, status and deadline visibility, history, and clear wording that internal closure is not formal legal acceptance.
 
-## S4 – Managing director, small general contractor
+### S4 – Managing director, small general contractor *(simulated interview)*
 
 Persona: Owner and managing director of a residential general contractor with around 25 employees.
 
-**Interview date:** [To confirm]  
-**Interviewer:** [To confirm]  
+**Interview date:** Simulated; added to this file on 28 October 2026.  
+**Interviewer:** None; simulated with an AI assistant.  
 **Company / project context:** Small residential general contractor considering whether a focused defect tool would be worth piloting.  
-**Provenance:** [Confirm whether this is a real interview or a simulated research account.]  
-**Verified quote:** No verbatim quote currently recorded; statements below are notes/paraphrases.
+**Provenance:** Simulated interview to prepare the interview guide; a hypothesis, not a finding.  
+**Verified quote:** None; the answers below are simulated, not real stakeholder statements.
 
 **1. What are your biggest operational headaches?**
 
@@ -167,8 +311,7 @@ Ultimately, I make the decision. But if my site managers don’t see the value i
 
 **Product implication:** SiteProof should prioritize a low-friction pilot, simple worker access, and measurable improvements in coordination before proposing a broader commercial product.
 
-
-## S5 – Client representative / housing association project lead *(simulated interview)*
+### S5 – Client representative / housing association project lead *(simulated interview)*
 
 Persona: Client-side project lead, ~42, responsible for several apartment refurbishment projects.
 
@@ -210,7 +353,7 @@ If information is incomplete, if subcontractors do not use it, or if it creates 
 
 **Product implication:** SiteProof should preserve before-and-after evidence, completion dates, authorship, and a clear distinction between internal verification and formal handover acceptance.
 
-## S6 – Site supervisor / finishing works coordinator *(simulated interview)*
+### S6 – Site supervisor / finishing works coordinator *(simulated interview)*
 
 Persona: Site supervisor, ~34, works for a regional contractor and coordinates finishing trades on smaller apartment projects.
 
@@ -219,6 +362,7 @@ Persona: Site supervisor, ~34, works for a regional contractor and coordinates f
 **Company / project context:** Regional contractor coordinating finishing trades on smaller apartment projects.  
 **Provenance:** Simulated interview for concept exploration.  
 **Verified quote:** None; responses are invented hypotheses, not a real stakeholder quotation.
+
 **1. How do you currently assign and follow up on defects?**
 
 I take photos during inspections and send them to the relevant foreman, usually through WhatsApp. I keep a running list in my phone and try to check items again during the next site visit.
@@ -250,3 +394,22 @@ It would need to reduce phone calls and make handover preparation easier. If it 
 **Key insight:** The site supervisor loses time when defect locations are unclear and when completion messages are not connected to the original request.
 
 **Product implication:** SiteProof should make location prominent, connect every update to the original defect, and keep the manager as the only person who changes deadlines or verifies closure.
+
+## 5. How the evidence shaped SiteProof
+
+| Insight | Product decision | Where |
+|---|---|---|
+| KI-1: one overview of tasks, priority and responsibility | Manager dashboard with status counts, overdue flags, filters, and one record per defect with full history | `product.md` FR-04, FR-08, FR-09 |
+| KI-2: internal staff and external companies differ | Not built yet; recorded as the first validated gap for the next iteration | `product.md` §2.4, §2.7, §4.4 |
+| KI-3: cost and quotes are missing | Kept out of the prototype scope on purpose; recorded as a validated next step | `product.md` §2.4, §2.7, §4.4 |
+| KI-4: free-text comments capture escalations | Free-text description, explanation and progress notes on every defect | `product.md` FR-02, FR-07 |
+| KI-5 (hypothesis): verification separate from "done" | "Ready for review" (repair submitted) is separate from "Closed" (manager verified) | `product.md` FR-06, FR-07 |
+| KI-6 (hypothesis): precise tasks, no extra app | Browser-based demo, location and photo on every defect, completion note with date | `product.md` FR-02, FR-03, FR-07 |
+
+## 6. Limitations
+
+- **Small sample:** two real conversations (R1, R2), both from the owner/architect side. Site workers and subcontractors have not yet been interviewed directly; F1 is the next step.
+- **Recruitment bias:** R2 came from the interviewer's personal network, so the reviewers may have been kinder than strangers would be.
+- **Unmoderated, written feedback:** R2 was not a live interview, so we could not ask follow-up questions. The open questions are carried into F1.
+- **Translation:** R2 was written in German; the quotes are the team's translations.
+- **No measurements:** none of the sources measures time lost, cost of defects or willingness to pay. Statements about these in S1–S6 are hypotheses.

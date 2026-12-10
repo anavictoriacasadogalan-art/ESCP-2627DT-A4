@@ -1,12 +1,27 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SiteProof</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="SiteProof: construction-site defect reporting and follow-up. Course prototype with fictional data.">
+  <meta name="color-scheme" content="light dark">
+  <title>SiteProof</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <div id="app"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="sheet-root"></div>
+
+  <!--
+    Plain scripts, loaded in this order. No build step and no internet access
+    are needed, so this file also works when opened directly from disk.
+  -->
+  <script src="src/store.js"></script>
+  <script src="src/scenes.js"></script>
+  <script src="src/seed.js"></script>
+  <script src="src/ui.js"></script>
+  <script src="src/app.js"></script>
+</body>
 </html>
